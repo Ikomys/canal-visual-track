@@ -1,0 +1,37 @@
+name: Render Visual Track
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Chromium dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libgtk-3-0 libgbm-dev libasound2t64 || sudo apt-get install -y libnss3 libatk-bridge2.0-0 libgtk-3-0 libgbm-dev libasound2
+
+      - name: Ensure browser
+        run: npx remotion browser ensure
+
+      - name: Render muted visual video
+        run: npx remotion render src/index.ts VisualTrack out/visual.mp4 --muted --concurrency=1 --gl=swangle
+
+      - name: Upload visual artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-track
+          path: out/visual.mp4
+          retention-days: 7
