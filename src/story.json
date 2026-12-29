@@ -6,15 +6,15 @@
   "scenes": [
     {
       "start": 0,
-      "end": 4,
-      "media": "assets/escena1.jpg",
+      "end": 5,
+      "query": "Cain and Abel Gustave Dore",
       "text": "El error psicológico de Caín",
       "effect": "zoom-in"
     },
     {
-      "start": 4,
-      "end": 8,
-      "media": "assets/escena2.jpg",
+      "start": 5,
+      "end": 10,
+      "query": "dark desert biblical painting",
       "text": "La envidia lo consumió por dentro",
       "effect": "pan-left"
     }
