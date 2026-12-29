@@ -1,0 +1,22 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio": "audio/voz.mp3",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4,
+      "media": "assets/escena1.jpg",
+      "text": "El error psicológico de Caín",
+      "effect": "zoom-in"
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "media": "assets/escena2.jpg",
+      "text": "La envidia lo consumió por dentro",
+      "effect": "pan-left"
+    }
+  ]
+}
