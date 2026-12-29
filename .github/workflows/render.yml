@@ -18,6 +18,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Fetch images automatically
+        run: node scripts/fetch-images.mjs
+
       - name: Install Chromium dependencies
         run: |
           sudo apt-get update
@@ -26,12 +29,12 @@ jobs:
       - name: Ensure browser
         run: npx remotion browser ensure
 
-      - name: Render muted visual video
-        run: npx remotion render src/index.ts VisualTrack out/visual.mp4 --muted --concurrency=1 --gl=swangle
+      - name: Render video with audio
+        run: npx remotion render src/index.ts VisualTrack out/video.mp4 --concurrency=1 --gl=swangle
 
-      - name: Upload visual artifact
+      - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: visual-track
-          path: out/visual.mp4
+          name: video-final
+          path: out/video.mp4
           retention-days: 7
